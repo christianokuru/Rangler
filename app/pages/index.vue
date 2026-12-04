@@ -54,7 +54,7 @@ useHead({ titleTemplate: 'Ringler · %s' })
           class="float"
         >
           <RImg
-            :src="hero.hoverImage?.src ?? hero.image?.src"
+            :src="hero.image?.src ?? hero.hoverImage?.src"
             alt=""
             :width="120"
             :widths="[120]"
