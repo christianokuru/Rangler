@@ -1,0 +1,37 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ringler",
+  // Nitro (cloudflare_module + deployConfig) merges this file with the build output paths.
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // Neon Postgres via Hyperdrive. Create with:
+  //   npx wrangler hyperdrive create ringler-db --connection-string="<NEON_MAIN_POOLED_OFF_URL>"
+  // For local dev, set CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE in .env to the Neon `dev`
+  // branch URL; it overrides the placeholder below so no credentials are ever committed.
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "REPLACE_WITH_HYPERDRIVE_ID",
+      "localConnectionString": "postgres://ringler:ringler@localhost:5434/ringler"
+    }
+  ],
+
+  // Product images. Public reads go through the custom domain (e.g. img.<domain>), never the app origin.
+  "r2_buckets": [
+    { "binding": "R2", "bucket_name": "ringler-images" }
+  ],
+
+  // Nitro cache storage (SWR/ISR for catalogue pages). Never used for sessions.
+  "kv_namespaces": [
+    { "binding": "KV", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }
+  ],
+
+  // Non-secret config. Secrets go through `npx wrangler secret put` (see docs/setup-checklist.md).
+  "vars": {
+    "NUXT_PUBLIC_SITE_URL": "http://localhost:3100",
+    "NUXT_PUBLIC_CURRENCY": "NGN",
+    "NUXT_PUBLIC_STORE_TIMEZONE": "Africa/Lagos"
+  }
+}

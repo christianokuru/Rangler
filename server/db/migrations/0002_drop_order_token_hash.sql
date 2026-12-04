@@ -1,0 +1,1 @@
+ALTER TABLE "orders" DROP COLUMN "access_token_hash";

@@ -1,0 +1,45 @@
+# Copy to `.dev.vars` (used by `wrangler dev`) and `.env` (used by `nuxt dev` and drizzle-kit).
+# Never commit real values. TEST-MODE keys only for local and preview environments.
+# Production: set each secret with `npx wrangler secret put <NAME>`.
+
+# --- Database ---------------------------------------------------------------
+# Neon `dev` branch, used by Hyperdrive's local emulation in `nuxt dev` / `wrangler dev`.
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgres://USER:PASSWORD@ep-xxxx.REGION.aws.neon.tech/ringler?sslmode=require
+# Direct (non-pooled) Neon URL. Used ONLY by drizzle-kit migrations and the seed/admin CLI, never by the Worker.
+DATABASE_URL=postgres://USER:PASSWORD@ep-xxxx.REGION.aws.neon.tech/ringler?sslmode=require
+
+# --- Better Auth ------------------------------------------------------------
+# Generate with: openssl rand -base64 32
+BETTER_AUTH_SECRET=
+BETTER_AUTH_URL=http://localhost:3100
+# Comma-separated list of extra trusted origins (preview URLs etc.)
+BETTER_AUTH_TRUSTED_ORIGINS=http://localhost:3100
+
+# Google OAuth (customer sign-in). Redirect URI: <BETTER_AUTH_URL>/api/auth/callback/google
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+
+# --- Paystack (TEST MODE ONLY: sk_test_ / pk_test_) -------------------------
+PAYSTACK_SECRET_KEY=sk_test_
+NUXT_PUBLIC_PAYSTACK_PUBLIC_KEY=pk_test_
+# Webhook signing secret (whsec_...) from Dashboard > Developers > API configuration.
+PAYSTACK_WEBHOOK_SECRET=whsec_
+
+# --- Resend -----------------------------------------------------------------
+RESEND_API_KEY=re_
+EMAIL_FROM="Ringler <orders@example.com>"
+EMAIL_MARKETING_FROM="Ringler <hello@example.com>"
+
+# --- Signing keys (HMAC) ----------------------------------------------------
+# Guest cart cookie, unsubscribe tokens, order-view tokens. Generate each with: openssl rand -base64 32
+CART_COOKIE_SECRET=
+UNSUBSCRIBE_TOKEN_SECRET=
+ORDER_TOKEN_SECRET=
+
+# --- Cloudflare Turnstile (test keys from Cloudflare docs are fine locally) -
+NUXT_PUBLIC_TURNSTILE_SITE_KEY=
+TURNSTILE_SECRET_KEY=
+
+# --- Public config ----------------------------------------------------------
+NUXT_PUBLIC_SITE_URL=http://localhost:3100
+NUXT_PUBLIC_IMAGES_BASE_URL=http://localhost:3100/_img
