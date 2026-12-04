@@ -7,7 +7,7 @@ Everything here is **test mode / non-production**. I will never ask you to paste
 | # | Account | What to create | Needed for |
 |---|---|---|---|
 | A1 | **Cloudflare** (Workers **Paid** plan, $5/mo) | Log in once with `npx wrangler login` | Deploy, Hyperdrive, KV, R2, Cron, larger CPU limits |
-| A2 | **Neon** | Project `ringler`, region **AWS eu-west-2 (London)** (or your choice). Branches: `main` (production) and `dev` (local) | Database |
+| A2 | **Neon** | Project `ringler`, region **AWS eu-west-2 (London)** (or your choice). **Main branch only** (demo). Databases `ringler` and `ringler_test` (done) | Database |
 | A3 | **Paystack** | Business account in **test mode**. Get the test secret key (`sk_test_…`), public key (`pk_test_…`) and generate a **webhook signing secret** (`whsec_…`) under Developers → API configuration | Payments |
 | A4 | **Resend** | Account + API key. To email any address, verify a sending domain; without one, Resend only delivers to your own account email (enough for testing) | Email |
 | A5 | **Google Cloud** | OAuth 2.0 Client (Web). Authorised redirect URIs: `http://localhost:3100/api/auth/callback/google` and `https://<preview-or-prod-domain>/api/auth/callback/google` | Customer Google sign-in |

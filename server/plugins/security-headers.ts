@@ -31,6 +31,8 @@ export default defineNitroPlugin((nitroApp) => {
   nitroApp.hooks.hook('render:response', (response, { event }) => {
     const env = event.context.cloudflare?.env ?? {}
     response.headers ??= {}
+    // Don't advertise the framework (fingerprinting). Nuxt's renderer adds this after the middleware runs.
+    delete response.headers['x-powered-by']
     response.headers['content-security-policy'] = buildCsp((event.context.cspHashes as string[]) ?? [], {
       turnstile: Boolean(env.NUXT_PUBLIC_TURNSTILE_SITE_KEY),
       production: String(env.NUXT_PUBLIC_SITE_URL ?? '').startsWith('https://'),

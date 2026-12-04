@@ -141,7 +141,7 @@ tests/unit, tests/api, tests/e2e
 
 | Env | Worker | Database | Payments | Email |
 |---|---|---|---|---|
-| Local | `nuxt dev` (cloudflare-dev emulation; local KV/R2 simulators) | Neon branch `dev` via Hyperdrive `localConnectionString` | Paystack **test** keys; webhook tested with signed fixtures + on preview | Dev mailbox: emails written to `email_outbox`, viewable at a dev-only page (route excluded from production builds) |
+| Local | `nuxt dev` (cloudflare-dev emulation; local KV/R2 simulators) | Neon `main` branch via `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE` | Paystack **test** keys; webhook tested with signed fixtures + on preview | Dev mailbox: emails written to `email_outbox`, viewable at a dev-only page (route excluded from production builds) |
 | Preview / staging | `wrangler versions upload` → `*.workers.dev` preview URL, or a `staging` Worker | Neon branch `preview` (or per-PR branch) via its own Hyperdrive config | Paystack **test** | Resend (test domain / own inbox) |
 | Production | `ringler` Worker on custom domain | Neon `main` via Hyperdrive | Paystack **live** — only after you switch keys yourself | Resend, verified domain |
 

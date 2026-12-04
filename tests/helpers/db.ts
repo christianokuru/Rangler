@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm'
-import { createDb } from '../../server/utils/db'
+import { createNodeDb } from '../../scripts/lib/node-db'
 import * as schema from '../../server/db/schema'
 import type { AppEnv } from '../../server/utils/env'
 import type { PaymentProvider, VerifiedTransaction } from '../../server/services/payments'
@@ -8,7 +8,7 @@ const url = process.env.TEST_DATABASE_URL
 if (!url) throw new Error('TEST_DATABASE_URL is not set (see .env)')
 if (!/_test\b/.test(url)) throw new Error('Refusing to run destructive tests on a database whose name does not end in _test')
 
-export const { db, close } = createDb(url)
+export const { db, close } = await createNodeDb(url)
 
 export async function resetDb() {
   await db.execute(sql`TRUNCATE ${sql.raw(['analytics_events', 'audit_log', 'data_requests', 'email_outbox', 'consents', 'reviews', 'discount_redemptions', 'discount_codes', 'refunds', 'payment_events', 'stock_reservations', 'order_events', 'order_items', 'orders', 'addresses', 'cart_items', 'carts', 'product_images', 'product_variants', 'products', 'categories', 'rate_limit', 'two_factor', 'verification', 'account', 'session', '"user"'].join(', '))} CASCADE`)

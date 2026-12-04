@@ -7,8 +7,8 @@
  */
 import 'dotenv/config'
 import { eq } from 'drizzle-orm'
-import { drizzle } from 'drizzle-orm/node-postgres'
-import pg from 'pg'
+import type { Db } from '../server/utils/db'
+import { createNodeDb } from './lib/node-db'
 import { hashPassword } from 'better-auth/crypto'
 import * as schema from '../server/db/schema'
 import { RING_SIZES } from '../shared/utils/constants'
@@ -94,8 +94,8 @@ function stockFor(sku: string): number {
 }
 
 async function main() {
-  const pool = new pg.Pool({ connectionString: url })
-  const db = drizzle({ client: pool, schema })
+  const { db: nodeDb, close } = await createNodeDb(url)
+  const db = nodeDb
   try {
     for (const [position, c] of CATEGORIES.entries()) {
       await db.insert(schema.categories).values({ ...c, position }).onConflictDoNothing({ target: schema.categories.slug })
@@ -155,11 +155,11 @@ async function main() {
     console.log(`Seeded ${CATEGORIES.length} categories, ${PRODUCTS.length} products, ${codes.length} discount codes${adminEmail ? ', 1 admin' : ''}.`)
   }
   finally {
-    await pool.end()
+    await close()
   }
 }
 
-export async function createAdmin(db: ReturnType<typeof drizzle<typeof schema>>, email: string, password: string, name: string) {
+export async function createAdmin(db: Db, email: string, password: string, name: string) {
   if (password.length < 12) throw new Error('Admin password must be at least 12 characters')
   const normalised = email.toLowerCase()
   const [existing] = await db.select({ id: schema.user.id }).from(schema.user).where(eq(schema.user.email, normalised)).limit(1)

@@ -8,13 +8,12 @@
 
   // Neon Postgres via Hyperdrive. Create with:
   //   npx wrangler hyperdrive create ringler-db --connection-string="<NEON_MAIN_POOLED_OFF_URL>"
-  // For local dev, set CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE in .env to the Neon `dev`
-  // branch URL; it overrides the placeholder below so no credentials are ever committed.
+  // For local dev, set CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE in .dev.vars/.env to the
+  // Neon main-branch direct URL. No credentials are ever committed.
   "hyperdrive": [
     {
       "binding": "HYPERDRIVE",
-      "id": "REPLACE_WITH_HYPERDRIVE_ID",
-      "localConnectionString": "postgres://ringler:ringler@localhost:5434/ringler"
+      "id": "REPLACE_WITH_HYPERDRIVE_ID"
     }
   ],
 

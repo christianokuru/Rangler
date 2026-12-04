@@ -3,7 +3,7 @@
 # Production: set each secret with `npx wrangler secret put <NAME>`.
 
 # --- Database ---------------------------------------------------------------
-# Neon `dev` branch, used by Hyperdrive's local emulation in `nuxt dev` / `wrangler dev`.
+# Neon main-branch direct URL, used by Hyperdrive's local emulation in `nuxt dev` / `wrangler dev`.
 CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgres://USER:PASSWORD@ep-xxxx.REGION.aws.neon.tech/ringler?sslmode=require
 # Direct (non-pooled) Neon URL. Used ONLY by drizzle-kit migrations and the seed/admin CLI, never by the Worker.
 DATABASE_URL=postgres://USER:PASSWORD@ep-xxxx.REGION.aws.neon.tech/ringler?sslmode=require

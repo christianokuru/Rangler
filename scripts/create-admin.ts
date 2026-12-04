@@ -7,9 +7,7 @@
  * On first sign-in at /admin the admin must set up two-factor authentication before anything else.
  */
 import 'dotenv/config'
-import { drizzle } from 'drizzle-orm/node-postgres'
-import pg from 'pg'
-import * as schema from '../server/db/schema'
+import { createNodeDb } from './lib/node-db'
 import { createAdmin } from './seed'
 
 async function promptHidden(question: string): Promise<string> {
@@ -42,13 +40,13 @@ async function main() {
   const url = process.env.DATABASE_URL
   if (!url) throw new Error('DATABASE_URL is not set (use the direct Neon URL for the target branch)')
   const password = process.env.ADMIN_PASSWORD ?? await promptHidden('Password (min 12 characters): ')
-  const pool = new pg.Pool({ connectionString: url })
+  const { db: nodeDb, close } = await createNodeDb(url)
   try {
-    await createAdmin(drizzle({ client: pool, schema }), email, password, name)
+    await createAdmin(nodeDb, email, password, name)
     console.log(`Admin ready: ${email.toLowerCase()}. Sign in at /admin and set up two-factor authentication.`)
   }
   finally {
-    await pool.end()
+    await close()
   }
 }
 

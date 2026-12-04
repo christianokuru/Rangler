@@ -22,17 +22,20 @@ const filters = computed(() => ({
   sort: (q('sort') ?? 'featured') as Sort,
 }))
 
-const { data: category } = await useApi(() => `/api/catalogue/categories/${categorySlug.value}`, {
+const { data: category, error: categoryError } = await useApi(() => `/api/catalogue/categories/${categorySlug.value}`, {
   key: () => `cat-${categorySlug.value}`,
   immediate: Boolean(categorySlug.value),
   watch: false,
 })
+// Fail loudly: a 5xx is never put in the SWR edge cache, while an empty 200 page would be (for 5 minutes).
+if (categoryError.value && (categoryError.value.statusCode ?? 500) >= 500) throw createError({ statusCode: 503, statusMessage: 'The store is briefly unavailable. Please try again.', fatal: true })
 if (categorySlug.value && !category.value) throw createError({ statusCode: 404, statusMessage: 'Collection not found', fatal: true })
 
-const { data, status } = await useApi('/api/catalogue/products', {
+const { data, status, error: listError } = await useApi('/api/catalogue/products', {
   query: computed(() => ({ ...filters.value, limit: 12 })),
   key: () => `list-${JSON.stringify(filters.value)}`,
 })
+if (listError.value && (listError.value.statusCode ?? 500) >= 500) throw createError({ statusCode: 503, statusMessage: 'The store is briefly unavailable. Please try again.', fatal: true })
 
 const extra = ref<NonNullable<typeof data.value>['items']>([])
 const nextCursor = ref<string | null>(null)

@@ -1,6 +1,6 @@
 # Threat model — Ringler
 
-Status: **Phase 0 draft, awaiting approval** · Mitigations are checked off during the build and re-tested in Phase 8.
+Status: **Re-tested in Phase 8 (2026-12-04)**. Results and fixes: `docs/security-report.md`. T17 gained a fix: catalogue pages return 503 (never cached) when the API fails, instead of an empty cacheable page.
 
 ## Assets
 1. **Money and goods:** order totals, discount codes, stock (especially the last unit of a ring), refunds.

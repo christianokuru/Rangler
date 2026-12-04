@@ -2,6 +2,8 @@
 const route = useRoute()
 const slug = computed(() => String(route.params.slug))
 const { data, error } = await useApi(() => `/api/catalogue/products/${slug.value}`, { key: () => `product-${slug.value}` })
+// Fail loudly: a 5xx is never put in the SWR edge cache, while an empty 200 page would be (for 5 minutes).
+if (error.value && (error.value.statusCode ?? 500) >= 500) throw createError({ statusCode: 503, statusMessage: 'The store is briefly unavailable. Please try again.', fatal: true })
 if (error.value || !data.value) throw createError({ statusCode: 404, statusMessage: 'This ring is no longer available', fatal: true })
 
 const product = computed(() => data.value!.product)

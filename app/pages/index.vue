@@ -1,5 +1,7 @@
 <script setup lang="ts">
-const { data } = await useApi('/api/catalogue/home', { key: 'home' })
+const { data, error } = await useApi('/api/catalogue/home', { key: 'home' })
+// Fail loudly: a 5xx is never put in the SWR edge cache, while an empty 200 page would be (for 5 minutes).
+if (error.value) throw createError({ statusCode: 503, statusMessage: 'The store is briefly unavailable. Please try again.', fatal: true })
 const featured = computed(() => data.value?.featured ?? [])
 const hero = computed(() => featured.value[0])
 

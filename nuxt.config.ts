@@ -97,7 +97,8 @@ export default defineNuxtConfig({
 
   icon: {
     // Icons are bundled; nothing is fetched from the Iconify API at runtime (CSP connect-src 'self').
-    serverBundle: { collections: ['lucide'] },
+    // No server bundle: the client bundle (scanned, ~64 icons) serves SSR too, instead of the whole lucide set.
+    serverBundle: false,
     clientBundle: { scan: true, sizeLimitKb: 80 },
     fallbackToApi: false,
     provider: 'none',

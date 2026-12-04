@@ -7,31 +7,32 @@ Architecture, data model, threat model and privacy notes are in `docs/`.
 
 ## Local setup
 
-Requirements: Node 22.22+ / 24.15+ / 26, Docker.
+Requirements: Node 22.22+ / 24.15+ / 26. Database: Neon project `ringler` (AWS eu-west-2), **main branch only** (concept demo). It holds two databases: `ringler` (the app) and `ringler_test` (tests wipe it; they refuse any database whose name doesn't end in `_test`).
 
 ```bash
 npm install
-docker run -d --name ringler-pg -e POSTGRES_USER=ringler -e POSTGRES_PASSWORD=ringler -e POSTGRES_DB=ringler -p 127.0.0.1:5434:5432 postgres:17-alpine
-docker exec ringler-pg psql -U ringler -c "create database ringler_test;"
 ```
 
-Create `.env` (used by drizzle-kit, scripts and tests):
+Create `.env` (scripts and tests) and `.dev.vars` (the Worker in `nuxt dev` / `wrangler dev`) from `.dev.vars.example`. Use Neon's **direct** (non-pooler) URL:
 
 ```
-DATABASE_URL=postgres://ringler:ringler@localhost:5434/ringler
-TEST_DATABASE_URL=postgres://ringler:ringler@localhost:5434/ringler_test
+DATABASE_URL=postgres://…@ep-….eu-west-2.aws.neon.tech/ringler?sslmode=require
+TEST_DATABASE_URL=postgres://…@ep-….eu-west-2.aws.neon.tech/ringler_test?sslmode=require
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=<same as DATABASE_URL>
 SEED_ADMIN_EMAIL=admin@ringler.test
 SEED_ADMIN_PASSWORD=<at least 12 characters>
 ```
 
-Create `.dev.vars` (used by the Worker in `nuxt dev` / `wrangler dev`) from `.dev.vars.example`. For local work you only need the four secrets (generate each with `openssl rand -base64 36`), `PAYMENTS_MODE=mock` and `DEV_MAILBOX=1`.
+For local work `.dev.vars` also needs the four secrets (generate each with `openssl rand -base64 32`), `PAYMENTS_MODE=mock` and `DEV_MAILBOX=1`.
 
 ```bash
-npm run db:migrate
-DATABASE_URL=postgres://ringler:ringler@localhost:5434/ringler_test npm run db:migrate
+npm run db:migrate:node                              # main database
+npm run db:migrate:node -- "$TEST_DATABASE_URL"      # test database
 npm run db:seed        # 14 rings, 4 discount codes, the local test admin
 npm run dev            # http://localhost:3100
 ```
+
+If outbound port 5432 is blocked (some cloud sandboxes), add `PG_TRANSPORT=neon-ws` to `.env`: scripts and tests then reach Neon over WebSockets on port 443 (honours `HTTPS_PROXY`). The Worker itself always uses Hyperdrive.
 
 - Emails in development: http://localhost:3100/dev/mailbox
 - Payments in development: the demo payment page (no money moves). Set `PAYSTACK_SECRET_KEY=sk_test_…` and `PAYSTACK_WEBHOOK_SECRET` to use Paystack test mode instead.
