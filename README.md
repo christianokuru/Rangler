@@ -41,6 +41,8 @@ If outbound port 5432 is blocked (some cloud sandboxes), add `PG_TRANSPORT=neon-
 
 ## Checks
 
+API and e2e tests place real (mock-paid) orders. Point the local Worker at `ringler_test` for them, never at the demo database, and reset it first: `npm run db:reset -- "$TEST_DATABASE_URL"`. `npm run db:reset` wipes and re-seeds the demo database.
+
 ```bash
 npm run lint
 npm run typecheck

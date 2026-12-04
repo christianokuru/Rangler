@@ -19,7 +19,8 @@
     "cf-typegen": "wrangler types",
     "db:seed": "tsx scripts/seed.ts",
     "admin:create": "tsx scripts/create-admin.ts",
-    "db:migrate:node": "tsx scripts/migrate.ts"
+    "db:migrate:node": "tsx scripts/migrate.ts",
+    "db:reset": "tsx scripts/reset-db.ts"
   },
   "dependencies": {
     "@nuxt/image": "^2.2.1",
