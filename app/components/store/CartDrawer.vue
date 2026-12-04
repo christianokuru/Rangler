@@ -15,7 +15,7 @@ watch(open, async (isOpen) => {
     v-model:open="open"
     title="Your bag"
     :description="`${count} ${count === 1 ? 'item' : 'items'}`"
-    :ui="{ overlay: 'cart-overlay', content: 'store cart-drawer sm:max-w-[480px]', header: 'border-b border-[var(--line)] px-5 lg:px-9 py-5', title: 'serif text-[30px] font-normal', body: 'px-5 lg:px-9 py-1', footer: 'border-t border-[var(--line)] px-5 lg:px-9 py-5 flex-col items-stretch gap-3' }"
+    :ui="{ overlay: 'cart-overlay lg:backdrop-blur-[6px]', content: 'store cart-drawer sm:max-w-[480px]', header: 'border-b border-[var(--line)] px-5 lg:px-9 py-5', title: 'serif text-[30px] font-normal', body: 'px-5 lg:px-9 py-1', footer: 'border-t border-[var(--line)] px-5 lg:px-9 py-5 flex-col items-stretch gap-3' }"
   >
     <template #body>
       <div

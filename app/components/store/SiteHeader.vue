@@ -23,7 +23,7 @@ const NAV = [
 </script>
 
 <template>
-  <div>
+  <div class="hdr-wrap">
     <div class="ann">
       <span class="lg-only">Lab-grown diamonds · IGI certified · Insured delivery in Lagos</span>
       <span class="sm-only">IGI certified · Insured Lagos delivery</span>
@@ -78,12 +78,17 @@ const NAV = [
             :aria-label="`Bag, ${count} ${count === 1 ? 'item' : 'items'}`"
             @click="cartOpen = true"
           >
-            <UIcon
-              name="i-lucide-shopping-bag"
-              class="ic sm-only-i"
-            />
-            <span class="lg-only">Bag ({{ count }})</span>
-            <ClientOnly><span class="count sm-only">{{ count }}</span></ClientOnly>
+            <span class="bag-ic">
+              <UIcon
+                name="i-lucide-shopping-bag"
+                class="ic"
+              />
+              <ClientOnly><span
+                v-if="count"
+                class="bag-n"
+                aria-hidden="true"
+              >{{ count }}</span></ClientOnly>
+            </span>
           </button>
         </div>
       </div>

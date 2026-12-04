@@ -349,7 +349,6 @@ details.acc p{padding:0 0 22px;font-size:15px;line-height:1.65;font-weight:300}
 }
 
 .hdr-in { position: relative }
-.hdr .count { font-size: 12px; letter-spacing: 0; margin-left: -4px }
 .menu-list a { display: flex; justify-content: space-between; align-items: center; min-height: 56px; border-bottom: 1px solid var(--line); font-family: var(--serif); font-size: 26px }
 .field-err { color: var(--err); font-size: 13px; margin-top: 8px }
 .f textarea, .f select { width: 100%; border: 1px solid var(--field); border-radius: 0; padding: 12px 16px; font-size: 16px; background: var(--card) }
@@ -436,4 +435,18 @@ html.lenis, html.lenis body { height: auto }
 @media (max-width: 359.98px) {
   .hdr-in { padding: 0 6px }
   .hdr .mark { font-size: 18px; letter-spacing: .2em; padding-left: .2em }
+}
+
+/* Header: the wrapper must not bound the sticky header (it was exactly as tall, so it never stuck). */
+.hdr-wrap { display: contents }
+/* Bag: icon with a small gold count badge, on every screen size. */
+.bag-ic { position: relative; display: inline-flex }
+.bag-ic .ic { width: 22px; height: 22px }
+.bag-n {
+  position: absolute; top: -6px; right: -9px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px;
+  background: var(--gold-ink); color: #fff; font-size: 10px; line-height: 17px; letter-spacing: 0; text-align: center; font-weight: 500;
+}
+/* Bag open on desktop: darker, blurred page behind the sheet. */
+@media (min-width: 1024px) {
+  .cart-overlay { background: rgb(20 17 13 / .55) !important } /* blur: lg:backdrop-blur in CartDrawer.vue */
 }
