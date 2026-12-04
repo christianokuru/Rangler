@@ -85,23 +85,28 @@ export function orderConfirmationEmail(o: OrderEmailData, siteUrl: string): Rend
   }
 }
 
+const STATUS_LEADS: Partial<Record<OrderStatus, string>> = {
+  fulfilled: 'your ring is set, checked and boxed. We’ll let you know as soon as it leaves the workshop.',
+  shipped: 'good news: your order is on its way. Our rider will call before arriving, and someone will need to sign for it.',
+  delivered: 'your order has been delivered. We hope it was everything you hoped for. If you have a moment, tell other customers how it feels: you can leave a review from your order page once you’re signed in.',
+}
+
 export function orderStatusEmail(o: { number: string, customerName: string, viewUrl: string, status: OrderStatus, note?: string }, siteUrl: string): RenderedEmail {
   const label = ORDER_STATUS_LABELS[o.status]
-  const lead = o.status === 'shipped'
-    ? 'Good news: your order is on its way. Our rider will call before arriving, and someone will need to sign for it.'
-    : `Your order is now: ${label}.`
+  const lead = STATUS_LEADS[o.status] ?? `your order’s status is now “${label}”.`
+  const cta = o.status === 'delivered' ? 'Review your ring' : 'View your order'
   return {
     subject: `Order ${o.number}: ${label}`,
-    html: layout({ siteUrl, preheader: `${label}: order ${o.number}`, body: `${h1(esc(label))}${p(`Hi ${esc(o.customerName)}, ${lead}`)}${o.note ? p(esc(o.note)) : ''}${button(o.viewUrl, 'View your order')}` }),
-    text: `Hi ${o.customerName}, ${lead}\n${o.note ?? ''}\nView your order: ${o.viewUrl}`,
+    html: layout({ siteUrl, preheader: `${label}: order ${o.number}`, body: `${h1(esc(label))}${p(`Hi ${esc(o.customerName)}, ${lead}`)}${o.note ? p(`<strong>Note from us:</strong> ${esc(o.note)}`) : ''}${button(o.viewUrl, cta)}` }),
+    text: `Hi ${o.customerName}, ${lead}\n${o.note ? `Note from us: ${o.note}\n` : ''}${cta}: ${o.viewUrl}`,
   }
 }
 
 export function refundEmail(o: { number: string, customerName: string, amountKobo: number, reason: string, viewUrl: string }, siteUrl: string): RenderedEmail {
   return {
     subject: `Refund for order ${o.number}`,
-    html: layout({ siteUrl, preheader: `We've refunded ${formatNaira(o.amountKobo)}`, body: `${h1('Your refund is on its way')}${p(`Hi ${esc(o.customerName)}, we’ve refunded <strong>${formatNaira(o.amountKobo)}</strong> to your original payment method. ${esc(o.reason)}`)}${p('Banks usually show it within 5–10 business days.')}${button(o.viewUrl, 'View your order')}` }),
-    text: `Hi ${o.customerName}, we've refunded ${formatNaira(o.amountKobo)} for order ${o.number}. ${o.reason}\nView your order: ${o.viewUrl}`,
+    html: layout({ siteUrl, preheader: `We've refunded ${formatNaira(o.amountKobo)}`, body: `${h1('Your refund is on its way')}${p(`Hi ${esc(o.customerName)}, we’ve refunded <strong>${formatNaira(o.amountKobo)}</strong> for order ${esc(o.number)} to your original payment method.`)}${o.reason ? p(`<strong>Reason:</strong> ${esc(o.reason)}`) : ''}${p('Banks usually show it within 5–10 business days.')}${button(o.viewUrl, 'View your order')}` }),
+    text: `Hi ${o.customerName}, we've refunded ${formatNaira(o.amountKobo)} for order ${o.number} to your original payment method.${o.reason ? `\nReason: ${o.reason}` : ''}\nBanks usually show it within 5–10 business days.\nView your order: ${o.viewUrl}`,
   }
 }
 

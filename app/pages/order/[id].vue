@@ -252,12 +252,53 @@ const steps = computed(() => {
           Includes {{ formatNaira(order.vatKobo) }} VAT.
         </p>
         <p
+          v-if="order.refundedKobo && !['cancelled', 'refunded'].includes(order.status)"
+          class="small"
+          style="margin-top:8px"
+        >
+          {{ formatNaira(order.refundedKobo) }} has been refunded to your original payment method.
+        </p>
+        <p
           class="small"
           style="margin-top:12px"
         >
-          Delivering to {{ order.shippingAddress.fullName }}, {{ order.shippingAddress.line1 }}, {{ order.shippingAddress.area }}.
+          {{ order.status === 'delivered' ? 'Delivered to' : 'Delivering to' }} {{ order.shippingAddress.fullName }}, {{ order.shippingAddress.line1 }}, {{ order.shippingAddress.area }}.
         </p>
       </div>
+      <section
+        v-if="order.status === 'delivered' && (order.reviewable.length || order.reviewSignIn)"
+        class="card"
+        style="width:100%;text-align:left"
+        aria-label="Review your rings"
+      >
+        <h2
+          class="serif"
+          style="font-size:22px;margin-bottom:6px"
+        >
+          How does it feel?
+        </h2>
+        <p
+          v-if="order.reviewSignIn"
+          class="small mute"
+        >
+          <NuxtLink
+            to="/sign-in"
+            class="link"
+          >Sign in</NuxtLink> with {{ order.email }} to review your ring.
+        </p>
+        <template v-else>
+          <p class="small mute">
+            Reviews come only from customers whose ring has been delivered. We show your first name only.
+          </p>
+          <OrderReview
+            v-for="i in order.items.filter((it, n, all) => it.productId && order!.reviewable.includes(it.productId) && all.findIndex(x => x.productId === it.productId) === n)"
+            :key="i.id"
+            :order-id="order.id"
+            :product-id="i.productId!"
+            :product-name="i.productName"
+          />
+        </template>
+      </section>
       <p class="small mute">
         Questions? <a
           :href="CONTACT.whatsappUrl"

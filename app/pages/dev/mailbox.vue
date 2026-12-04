@@ -3,6 +3,9 @@
 definePageMeta({ layout: false })
 useSeoMeta({ robots: 'noindex' })
 const { data, refresh, error } = await useApi('/api/dev/mailbox', { server: false })
+watch(error, (e) => {
+  if (e) showError({ statusCode: 404, statusMessage: 'Not found' })
+})
 const open = ref<string | null>(null)
 </script>
 

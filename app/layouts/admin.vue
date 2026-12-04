@@ -58,6 +58,8 @@ async function signOut() {
         </div>
       </template>
     </UDashboardSidebar>
-    <slot />
+    <main class="contents">
+      <slot />
+    </main>
   </UDashboardGroup>
 </template>

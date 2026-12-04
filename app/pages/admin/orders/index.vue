@@ -42,6 +42,7 @@ const statusItems = [{ label: 'All statuses', value: undefined }, ...ORDER_STATU
         <USelect
           v-model="status"
           :items="statusItems"
+          aria-label="Filter by status"
           class="w-48"
         />
       </div>

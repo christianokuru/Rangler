@@ -39,15 +39,15 @@ async function verify() {
 </script>
 
 <template>
-  <div class="min-h-dvh flex items-center justify-center bg-[#f7f3ec] p-4">
+  <main class="min-h-dvh flex items-center justify-center bg-[#f7f3ec] p-4">
     <UCard class="w-full max-w-sm">
       <template #header>
         <p class="font-serif text-2xl tracking-[.3em] uppercase text-center">
           Ringler
         </p>
-        <p class="text-center text-sm text-muted mt-1">
-          Admin
-        </p>
+        <h1 class="text-center text-sm text-muted mt-1">
+          Admin sign-in
+        </h1>
       </template>
       <form
         v-if="step === 'password'"
@@ -129,5 +129,5 @@ async function verify() {
         />
       </form>
     </UCard>
-  </div>
+  </main>
 </template>

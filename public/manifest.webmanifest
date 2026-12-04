@@ -1,0 +1,24 @@
+{
+  "name": "Ringler · Lab-grown diamond rings, Lagos",
+  "short_name": "Ringler",
+  "description": "Lab-grown diamond engagement rings and wedding bands, delivered across Lagos.",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f3ec",
+  "theme_color": "#f7f3ec",
+  "lang": "en-NG",
+  "categories": ["shopping", "lifestyle"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Engagement rings", "url": "/rings/engagement-rings" },
+    { "name": "Your bag", "url": "/bag" },
+    { "name": "Your account", "url": "/account" }
+  ]
+}

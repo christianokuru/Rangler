@@ -23,6 +23,7 @@ async function moderate(id: string, next: 'approved' | 'rejected') {
       <USelect
         v-model="status"
         :items="['pending', 'approved', 'rejected']"
+        aria-label="Show reviews"
         class="w-40"
       />
       <p

@@ -13,15 +13,19 @@ const form = reactive({ name: '', slug: '', subtitle: '', description: '', categ
 const variants = ref<(Variant & { priceNaira: number })[]>([])
 const images = ref<Image[]>([])
 const saving = ref(false)
+// Until the product has loaded the form is empty: saving then would wipe it.
+const loaded = ref(false)
 
 async function load() {
-  meta.value = (await call(api('/api/admin/meta'))) ?? meta.value
-  if (isNew.value) return
-  const p = await call(api(`/api/admin/products/${id.value}`))
+  loaded.value = false
+  const [m, p] = await Promise.all([call(api('/api/admin/meta')), isNew.value ? null : call(api(`/api/admin/products/${id.value}`))])
+  meta.value = m ?? meta.value
+  if (isNew.value) return (loaded.value = true)
   if (!p) return
   Object.assign(form, { name: p.name, slug: p.slug, subtitle: p.subtitle ?? '', description: p.description, categoryId: p.categoryId, status: p.status, shape: p.shape, featured: p.featured, pairProductId: p.pairProductId, details: p.details, version: p.version })
   variants.value = p.variants.map(v => ({ ...v, priceNaira: v.priceKobo / 100 }))
   images.value = p.images
+  loaded.value = true
 }
 onMounted(load)
 watch(() => form.name, (name) => {
@@ -29,6 +33,7 @@ watch(() => form.name, (name) => {
 })
 
 async function save() {
+  if (!loaded.value) return
   saving.value = true
   const body = { name: form.name, slug: form.slug, subtitle: form.subtitle || undefined, description: form.description, categoryId: form.categoryId, status: form.status, shape: form.shape as Shape | null, details: form.details.filter(d => d.label && d.value), pairProductId: form.pairProductId, featured: form.featured }
   const result = isNew.value
@@ -113,7 +118,8 @@ const metalItems = METALS.map(m => ({ label: m.label, value: m.code }))
             label="View"
           />
           <UButton
-            :loading="saving"
+            :loading="saving || !loaded"
+            :disabled="!loaded"
             label="Save"
             @click="save"
           />
@@ -348,6 +354,7 @@ const metalItems = METALS.map(m => ({ label: m.label, value: m.code }))
                 <td class="pr-2">
                   <UInput
                     v-model.number="v.priceNaira"
+                    :aria-label="`Price for ${v.sku} (₦)`"
                     type="number"
                     min="1"
                     size="sm"
@@ -357,6 +364,7 @@ const metalItems = METALS.map(m => ({ label: m.label, value: m.code }))
                 <td class="pr-2">
                   <UInput
                     v-model.number="v.stockAvailable"
+                    :aria-label="`Stock for ${v.sku}`"
                     type="number"
                     min="0"
                     size="sm"
@@ -379,6 +387,7 @@ const metalItems = METALS.map(m => ({ label: m.label, value: m.code }))
                     variant="outline"
                     color="neutral"
                     label="Save"
+                    :aria-label="`Save ${v.sku}`"
                     @click="saveVariant(v)"
                   />
                 </td>

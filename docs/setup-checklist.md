@@ -25,7 +25,8 @@ npx wrangler kv namespace create ringler-cache
 npx wrangler r2 bucket create ringler-images
 ```
 ```bash
-npx wrangler hyperdrive create ringler-db --connection-string="<NEON main branch DIRECT url>"
+npx wrangler hyperdrive create ringler-db --caching-disabled --connection-string="<NEON main branch DIRECT url>"
+# Caching must stay OFF: otherwise Hyperdrive serves SELECTs up to 60 s stale (bags, stock, orders, admin edits).
 ```
 If you have a domain (A6): in the dashboard, R2 → `ringler-images` → Settings → **Custom Domains** → add `img.<your-domain>`, and enable **Images → Transformations** for the zone.
 

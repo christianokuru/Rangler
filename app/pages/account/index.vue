@@ -99,7 +99,7 @@ const dateFmt = new Intl.DateTimeFormat('en-NG', { dateStyle: 'medium', timeZone
           :class="{ on: tab === t }"
           @click="tab = t"
         >
-          {{ t === 'emails' ? 'Email preferences' : t }}
+          {{ { orders: 'Orders', addresses: 'Addresses', emails: 'Email preferences', privacy: 'Privacy' }[t] }}
         </button>
       </div>
 
