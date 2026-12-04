@@ -401,3 +401,29 @@ details.acc p{padding:0 0 22px;font-size:15px;line-height:1.65;font-weight:300}
   .row4 { grid-template-columns: repeat(4, minmax(0, 1fr)) }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important } }
+
+/* ---- Motion (app/plugins/motion.client.ts) -------------------------------------------------------
+   Hidden states exist only on elements the client tagged with data-aos, so server HTML is always visible. */
+html.lenis, html.lenis body { height: auto }
+.lenis.lenis-smooth { scroll-behavior: auto !important }
+.lenis.lenis-stopped { overflow: clip }
+[data-aos] {
+  transition: opacity .9s cubic-bezier(.22, .61, .36, 1), transform .9s cubic-bezier(.22, .61, .36, 1);
+  transition-delay: var(--aos-delay, 0ms);
+}
+[data-aos="fade-up"]:not(.aos-animate) { opacity: 0; transform: translate3d(0, 28px, 0) }
+[data-aos="fade"]:not(.aos-animate) { opacity: 0 }
+
+/* Bag drawer: a slower, eased glide instead of the default 200ms slide. */
+@media (prefers-reduced-motion: no-preference) {
+  .cart-drawer[data-state="open"] { animation: cart-in .6s cubic-bezier(.22, 1, .36, 1) both !important }
+  .cart-drawer[data-state="closed"] { animation: cart-out .36s cubic-bezier(.4, 0, .2, 1) both !important }
+  .cart-drawer[data-state="open"] [data-slot="body"] { animation: cart-rise .55s .14s cubic-bezier(.22, 1, .36, 1) both }
+  .cart-overlay[data-state="open"] { animation: cart-fade-in .5s ease both !important }
+  .cart-overlay[data-state="closed"] { animation: cart-fade-out .36s ease both !important }
+}
+@keyframes cart-in { from { transform: translate3d(100%, 0, 0) } to { transform: none } }
+@keyframes cart-out { from { transform: none } to { transform: translate3d(100%, 0, 0) } }
+@keyframes cart-rise { from { opacity: 0; transform: translate3d(0, 12px, 0) } to { opacity: 1; transform: none } }
+@keyframes cart-fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes cart-fade-out { from { opacity: 1 } to { opacity: 0 } }
