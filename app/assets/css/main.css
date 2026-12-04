@@ -427,3 +427,13 @@ html.lenis, html.lenis body { height: auto }
 @keyframes cart-rise { from { opacity: 0; transform: translate3d(0, 12px, 0) } to { opacity: 1; transform: none } }
 @keyframes cart-fade-in { from { opacity: 0 } to { opacity: 1 } }
 @keyframes cart-fade-out { from { opacity: 1 } to { opacity: 0 } }
+
+/* Small phones: keep the wordmark clear of the search/bag buttons (they overlapped at 360px). */
+@media (max-width: 1023.98px) {
+  .hdr .nav.r { gap: 0 }
+  .hdr .mark { font-size: 21px; letter-spacing: .26em; padding-left: .26em }
+}
+@media (max-width: 359.98px) {
+  .hdr-in { padding: 0 6px }
+  .hdr .mark { font-size: 18px; letter-spacing: .2em; padding-left: .2em }
+}
