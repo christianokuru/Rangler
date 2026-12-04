@@ -13,7 +13,7 @@
   "hyperdrive": [
     {
       "binding": "HYPERDRIVE",
-      "id": "REPLACE_WITH_HYPERDRIVE_ID"
+      "id": "ea3a20ed0e604f1eb4db2052bbd7e305"
     }
   ],
 
@@ -24,12 +24,15 @@
 
   // Nitro cache storage (SWR/ISR for catalogue pages). Never used for sessions.
   "kv_namespaces": [
-    { "binding": "KV", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }
+    { "binding": "KV", "id": "faa299ce57514476baef93f8e5743e75" }
   ],
 
   // Non-secret config. Secrets go through `npx wrangler secret put` (see docs/setup-checklist.md).
   "vars": {
-    "NUXT_PUBLIC_SITE_URL": "http://localhost:3100",
+    // Demo deploy on workers.dev. Local dev overrides these in .dev.vars.
+    "NUXT_PUBLIC_SITE_URL": "https://ringler.okuruchristian.workers.dev",
+    "BETTER_AUTH_URL": "https://ringler.okuruchristian.workers.dev",
+    "PAYMENTS_MODE": "mock",
     "NUXT_PUBLIC_CURRENCY": "NGN",
     "NUXT_PUBLIC_STORE_TIMEZONE": "Africa/Lagos"
   }
