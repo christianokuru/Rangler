@@ -6,6 +6,9 @@
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
 
+  // Must match nitro.scheduledTasks in nuxt.config.ts: expire unpaid orders + send the email outbox, nightly retention.
+  "triggers": { "crons": ["*/5 * * * *", "17 3 * * *"] },
+
   // Neon Postgres via Hyperdrive. Create with:
   //   npx wrangler hyperdrive create ringler-db --connection-string="<NEON_MAIN_POOLED_OFF_URL>"
   // For local dev, set CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE in .dev.vars/.env to the
