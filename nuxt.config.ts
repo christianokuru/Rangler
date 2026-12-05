@@ -22,6 +22,8 @@ export default defineNuxtConfig({
       link: [
         { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
         { rel: 'manifest', href: '/manifest.webmanifest' },
+        // Catalogue photos are hosted on Pexels: open the connection early (LCP on mobile).
+        { rel: 'preconnect', href: 'https://images.pexels.com' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
       ],
     },

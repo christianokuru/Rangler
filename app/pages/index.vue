@@ -21,7 +21,11 @@ useSeoMeta({
   ogDescription: 'Ask the question. We’ll handle the diamond.',
   ogImage: imageUrl(photos.hero, 1200, 0.525),
 })
-useHead({ titleTemplate: 'Ringler · %s' })
+useHead({
+  titleTemplate: 'Ringler · %s',
+  // LCP: start the hero download before CSS/JS are parsed (same srcset/sizes as the <img>).
+  link: [{ rel: 'preload', as: 'image', href: imageUrl(photos.hero, 900, 1.25), imagesrcset: imageSrcset(photos.hero, [480, 720, 900], 1.25), imagesizes: '(min-width: 1024px) 40vw, 100vw', fetchpriority: 'high' }],
+})
 </script>
 
 <template>
