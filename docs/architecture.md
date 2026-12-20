@@ -162,7 +162,7 @@ Initially this runs locally via npm scripts (there is no Git remote yet). A GitH
 
 | Cron (UTC) | Task | Purpose |
 |---|---|---|
-| `*/5 * * * *` | `stock:release-expired` | Release reservations of `pending_payment` orders older than 30 min; order → `cancelled` (reason `payment_timeout`) |
-| `*/5 * * * *` | `email:process-outbox` | Send/retry queued emails (exponential backoff, max 6 attempts), re-checking `canSendMarketing` for marketing emails at send time |
+| `0 */6 * * *` | `stock:release-expired` | Release reservations of `pending_payment` orders older than 30 min; order → `cancelled` (reason `payment_timeout`) |
+| `0 */6 * * *` | `email:process-outbox` | Send/retry queued emails (exponential backoff, max 6 attempts), re-checking `canSendMarketing` for marketing emails at send time |
 | `0 * * * *` | `marketing:abandoned-carts` | Queue one abandoned-cart email per cart idle > 2 h — only with an email **and** current marketing consent |
 | `0 2 * * *` | `privacy:retention-cleanup` | Enforce retention periods (docs/privacy.md) |

@@ -79,7 +79,8 @@ export default defineNuxtConfig({
     // node-postgres optionally requires its native add-on; it can't run on Workers, so it's stubbed out.
     alias: { 'pg-native': 'unenv/mock/empty' },
     scheduledTasks: {
-      '*/5 * * * *': ['orders:release-reservations', 'email:outbox'],
+      // Every 6 hours, not every 5 minutes, so the Neon free compute can suspend between runs.
+      '0 */6 * * *': ['orders:release-reservations', 'email:outbox'],
       '17 3 * * *': ['privacy:retention'],
     },
     storage: {
