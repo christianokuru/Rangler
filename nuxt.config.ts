@@ -78,11 +78,9 @@ export default defineNuxtConfig({
     experimental: { tasks: true },
     // node-postgres optionally requires its native add-on; it can't run on Workers, so it's stubbed out.
     alias: { 'pg-native': 'unenv/mock/empty' },
-    scheduledTasks: {
-      // Every 6 hours, not every 5 minutes, so the Neon free compute can suspend between runs.
-      '0 */6 * * *': ['orders:release-reservations', 'email:outbox'],
-      '17 3 * * *': ['privacy:retention'],
-    },
+    // Scheduled jobs are OFF (Dec 26) to save Neon free compute hours; must match wrangler.jsonc triggers.
+    // To turn back on: { '0 */6 * * *': ['orders:release-reservations', 'email:outbox'], '17 3 * * *': ['privacy:retention'] }
+    scheduledTasks: {},
     storage: {
       // Per-build prefix: after a deploy, cached HTML from the old build (which points at deleted JS chunks)
       // is never served. Old entries simply expire.

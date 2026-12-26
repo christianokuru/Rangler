@@ -160,6 +160,8 @@ Initially this runs locally via npm scripts (there is no Git remote yet). A GitH
 
 ## 7. Scheduled tasks (Nitro tasks → Cron Triggers)
 
+> **Currently OFF (Dec 26):** `triggers.crons` and `nitro.scheduledTasks` are empty to save Neon free compute hours, so none of the jobs below run. Unpaid orders don't expire and failed emails aren't retried until they're turned back on (see the comments in `wrangler.jsonc` and `nuxt.config.ts`).
+
 | Cron (UTC) | Task | Purpose |
 |---|---|---|
 | `0 */6 * * *` | `stock:release-expired` | Release reservations of `pending_payment` orders older than 30 min; order → `cancelled` (reason `payment_timeout`) |

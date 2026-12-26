@@ -6,8 +6,10 @@
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
 
-  // Must match nitro.scheduledTasks in nuxt.config.ts: expire unpaid orders + send the email outbox, nightly retention.
-  "triggers": { "crons": ["0 */6 * * *", "17 3 * * *"] },
+  // Scheduled jobs are OFF (Dec 26) to save Neon free compute hours. An empty list removes the
+  // deployed cron triggers. To turn back on: "crons": ["0 */6 * * *", "17 3 * * *"] here, plus the
+  // matching nitro.scheduledTasks in nuxt.config.ts (or revert this commit).
+  "triggers": { "crons": [] },
 
   // Neon Postgres via Hyperdrive. Create with:
   //   npx wrangler hyperdrive create ringler-db --connection-string="<NEON_MAIN_POOLED_OFF_URL>"
